@@ -32,6 +32,11 @@ describe("demo talk tracks", () => {
       for (const s of t.steps) expect(hasPage(stepPath(s.route)), `${t.id}: ${s.route}`).toBe(true);
   });
 
+  it("finds each track's opening step on its own page", () => {
+    for (const t of DEMO_TRACKS) expect(stepForPath(t, stepPath(t.steps[0].route)), t.id).toBe(0);
+  });
+
+
   it("finds the step for the page being shown", () => {
     const cat = trackById("category")!;
     expect(stepForPath(cat, "/category/nappies-wipes")).toBe(1);
